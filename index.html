@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>115學年度 第一學期期末考 G5｜AI互動學習網頁 導覽地圖</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- 圓潤清晰的繁體中文字體 Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    /* 全域字體與清爽海洋藍青微漸層背景 */
+    body {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+      background-attachment: fixed;
+    }
+
+    /* 卡片浮動微動效 */
+    .card-hover {
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 24px -8px rgba(15, 23, 42, 0.12);
+    }
+
+    /* 灑花慶祝動畫 Canvas */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 50;
+    }
+
+    /* 進度條光澤流動動畫 */
+    @keyframes shimmer {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+    .progress-bar-shine {
+      background: linear-gradient(90deg, #0284c7 0%, #0f766e 30%, #38bdf8 60%, #3730a3 85%, #0284c7 100%);
+      background-size: 200% 100%;
+      animation: shimmer 4s linear infinite;
+    }
+
+    /* 恭喜徽章柔和彈跳動畫 */
+    @keyframes gentleBounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+    .animate-gentle-bounce {
+      animation: gentleBounce 2.2s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="min-h-screen text-slate-800 antialiased pb-16">
+  <!-- 灑花慶祝畫布 -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- 頂部標題區與深海藍倒數計時面板 -->
+  <header class="w-full max-w-6xl mx-auto px-4 pt-8 pb-6 sm:px-6 lg:px-8">
+    <div class="bg-gradient-to-br from-slate-900 via-sky-950 to-indigo-950 rounded-3xl shadow-2xl border border-sky-700/40 p-6 sm:p-8 text-center relative overflow-hidden text-white">
+      <!-- 背景微光幾何裝飾 -->
+      <div class="absolute -top-16 -left-16 w-48 h-48 bg-sky-500/20 rounded-full blur-2xl pointer-events-none"></div>
+      <div class="absolute -bottom-16 -right-16 w-56 h-56 bg-teal-400/20 rounded-full blur-2xl pointer-events-none"></div>
+
+      <!-- 右上角「重置進度」按鈕 -->
+      <button id="reset-btn" type="button"
+              class="absolute top-4 right-4 sm:top-6 sm:right-6 z-20 inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-sky-100 hover:text-white bg-white/10 hover:bg-rose-500/90 px-3.5 py-2 rounded-xl border border-white/20 hover:border-rose-400 backdrop-blur-sm transition-all cursor-pointer">
+        <span>🔄</span>
+        <span>重置進度</span>
+      </button>
+
+      <div class="relative z-10 pt-8 sm:pt-2">
+        <div class="inline-flex items-center gap-2 bg-sky-500/20 border border-sky-400/40 text-sky-200 font-bold px-4 py-1.5 rounded-full text-xs sm:text-sm mb-3 tracking-wide">
+          <span>🔥</span>
+          <span>G5 挑戰者準備好了嗎？</span>
+        </div>
+        <h1 class="text-2xl sm:text-4xl font-black tracking-wide text-white mb-2">
+          115學年度 第一學期期末考 G5
+        </h1>
+        <p class="text-lg sm:text-2xl font-bold text-sky-300 mb-6">
+          ✨ AI互動學習網頁 導覽地圖 ✨
+        </p>
+
+        <!-- 期末考倒數計時器 -->
+        <div class="max-w-2xl mx-auto bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-4 sm:p-5 shadow-inner">
+          <div class="flex flex-wrap items-center justify-center gap-2 text-sm sm:text-base font-bold text-sky-200 mb-3">
+            <span>⏰</span>
+            <span id="countdown-label">距離 2027年1月12日 08:00 期末考還有：</span>
+          </div>
+          <div id="countdown-boxes" class="grid grid-cols-4 gap-2 sm:gap-4 max-w-md mx-auto">
+            <div class="bg-slate-900/60 rounded-2xl p-2.5 sm:p-3 border border-sky-400/20">
+              <div id="cd-days" class="text-2xl sm:text-3xl font-black text-amber-300 leading-none">00</div>
+              <div class="text-xs sm:text-sm font-bold text-sky-100 mt-1">天</div>
+            </div>
+            <div class="bg-slate-900/60 rounded-2xl p-2.5 sm:p-3 border border-sky-400/20">
+              <div id="cd-hours" class="text-2xl sm:text-3xl font-black text-teal-300 leading-none">00</div>
+              <div class="text-xs sm:text-sm font-bold text-sky-100 mt-1">小時</div>
+            </div>
+            <div class="bg-slate-900/60 rounded-2xl p-2.5 sm:p-3 border border-sky-400/20">
+              <div id="cd-minutes" class="text-2xl sm:text-3xl font-black text-sky-300 leading-none">00</div>
+              <div class="text-xs sm:text-sm font-bold text-sky-100 mt-1">分</div>
+            </div>
+            <div class="bg-slate-900/60 rounded-2xl p-2.5 sm:p-3 border border-sky-400/20">
+              <div id="cd-seconds" class="text-2xl sm:text-3xl font-black text-rose-300 leading-none">00</div>
+              <div class="text-xs sm:text-sm font-bold text-sky-100 mt-1">秒</div>
+            </div>
+          </div>
+          <p id="countdown-message" class="text-xs sm:text-sm font-medium text-sky-100/90 mt-3">
+            穩紮穩打完成每個關卡，G5 挑戰者一定沒問題！加油！💪
+          </p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+    <!-- 頂部總進度條 -->
+    <section class="bg-white/95 backdrop-blur-md rounded-3xl shadow-md border border-sky-200 p-5 sm:p-6">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+        <div class="flex items-center gap-3">
+          <span class="text-2xl sm:text-3xl" id="progress-emoji">🎯</span>
+          <div>
+            <h2 class="text-lg sm:text-xl font-extrabold text-slate-800">我的挑戰進度</h2>
+            <p class="text-sm sm:text-base font-bold text-sky-700" id="progress-text">
+              已完成 0 / 12 關（0%）
+            </p>
+          </div>
+        </div>
+        <span id="progress-badge" class="inline-flex items-center gap-1.5 bg-sky-50 text-sky-800 border border-sky-200 font-bold px-3.5 py-1.5 rounded-full text-xs sm:text-sm">
+          繼續衝刺！
+        </span>
+      </div>
+
+      <!-- 動態進度條 -->
+      <div class="w-full h-5 bg-slate-100 rounded-full overflow-hidden border border-slate-200 p-0.5">
+        <div id="progress-bar" class="h-full rounded-full progress-bar-shine transition-all duration-500 ease-out" style="width: 0%"></div>
+      </div>
+
+      <!-- 全部 12 關完成恭喜徽章（預設隱藏） -->
+      <div id="all-done-banner" class="hidden mt-4 bg-gradient-to-r from-sky-50 via-teal-50 to-indigo-50 border-2 border-teal-400 rounded-2xl p-5 text-center animate-gentle-bounce">
+        <div class="text-4xl mb-1">🏆🎉👑</div>
+        <h3 class="text-xl sm:text-2xl font-black text-teal-800">全部挑戰完成！</h3>
+        <p class="text-sm sm:text-base font-bold text-sky-700 mt-1">
+          太厲害了，G5 超級挑戰者！12 關全數通關，期末考一定表現超亮眼！
+        </p>
+      </div>
+    </section>
+
+    <!-- 科目篩選標籤列 -->
+    <section aria-label="科目篩選">
+      <div id="filter-container" class="flex flex-wrap items-center justify-center gap-2 sm:gap-3">
+        <!-- 由 JavaScript 動態產生 -->
+      </div>
+    </section>
+
+    <!-- 課程單元分區與卡片列表 -->
+    <section id="sections-container" aria-label="課程單元清單" class="space-y-8">
+      <!-- 由 JavaScript 動態產生各科區塊 -->
+    </section>
+  </main>
+
+  <!-- 頁尾說明 -->
+  <footer class="w-full max-w-6xl mx-auto px-4 mt-12 text-center text-xs sm:text-sm text-slate-600">
+    <p class="font-medium">小提示：點擊「前往學習」會另開新分頁，複習完畢關掉分頁就能回到導覽地圖勾選「我學會了！」。</p>
+    <p class="mt-1 opacity-80">你的勾選紀錄會自動儲存在瀏覽器中（鍵值獨立於 G5 版本），重新整理也不會遺失。</p>
+  </footer>
+
+  <!-- 自訂「重置進度」確認視窗（不使用原生 alert/confirm） -->
+  <div id="reset-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center p-4 z-50" role="dialog" aria-modal="true" aria-labelledby="reset-modal-title">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-slate-200 text-center">
+      <div class="text-4xl mb-2">🧹</div>
+      <h3 id="reset-modal-title" class="text-xl font-extrabold text-slate-800 mb-2">確定要重置進度嗎？</h3>
+      <p class="text-sm text-slate-600 mb-6">重置後，所有已勾選的「我學會了！」紀錄都會清空，挑戰者要重新開始喔！</p>
+      <div class="flex gap-3">
+        <button id="cancel-reset-btn" type="button" class="flex-1 py-2.5 px-4 rounded-xl font-bold text-slate-600 bg-slate-100 hover:bg-slate-200 transition-colors cursor-pointer">
+          取消
+        </button>
+        <button id="confirm-reset-btn" type="button" class="flex-1 py-2.5 px-4 rounded-xl font-bold text-white bg-rose-600 hover:bg-rose-700 shadow-md transition-colors cursor-pointer">
+          確定重置
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ==========================================
+    // 1. G5 專屬科目配色定義（完全依照指定色碼）
+    // ==========================================
+    const THEMES = {
+      '國語': {
+        hex: '#e11d48',
+        softBg: 'rgba(225, 29, 72, 0.06)',
+        borderColor: 'rgba(225, 29, 72, 0.25)',
+        badgeBg: 'rgba(225, 29, 72, 0.12)'
+      },
+      '唐詩': {
+        hex: '#a21caf',
+        softBg: 'rgba(162, 28, 175, 0.06)',
+        borderColor: 'rgba(162, 28, 175, 0.25)',
+        badgeBg: 'rgba(162, 28, 175, 0.12)'
+      },
+      '康軒自然': {
+        hex: '#0f766e',
+        softBg: 'rgba(15, 118, 110, 0.06)',
+        borderColor: 'rgba(15, 118, 110, 0.25)',
+        badgeBg: 'rgba(15, 118, 110, 0.12)'
+      },
+      '康軒社會': {
+        hex: '#d97706',
+        softBg: 'rgba(217, 119, 6, 0.06)',
+        borderColor: 'rgba(217, 119, 6, 0.25)',
+        badgeBg: 'rgba(217, 119, 6, 0.12)'
+      },
+      'Reading': {
+        hex: '#3730a3',
+        softBg: 'rgba(55, 48, 163, 0.06)',
+        borderColor: 'rgba(55, 48, 163, 0.25)',
+        badgeBg: 'rgba(55, 48, 163, 0.12)'
+      }
+    };
+
+    // ==========================================
+    // 2. 完整科目與連結資料（共 5 科 12 單元）
+    // ==========================================
+    const SUBJECT_SECTIONS = [
+      {
+        subject: '國語',
+        emoji: '📚',
+        description: '字音字形與閱讀理解互動練習',
+        items: [
+          {
+            id: 'g5-chinese-1',
+            subject: '國語',
+            title: '國語互動學習',
+            subtitle: '來源：網路',
+            url: 'https://leyleyaiink.github.io/kids-chinese/?v=k',
+            emoji: '📖'
+          }
+        ]
+      },
+      {
+        subject: '唐詩',
+        emoji: '📜',
+        description: '經典詩詞賞析與互動',
+        items: [
+          {
+            id: 'g5-poetry-1',
+            subject: '唐詩',
+            title: '題都城南莊',
+            subtitle: '唐詩賞析・崔護',
+            url: 'https://jslearnplay.github.io/poetry_peach/',
+            emoji: '🌸'
+          },
+          {
+            id: 'g5-poetry-2',
+            subject: '唐詩',
+            title: '漁歌子',
+            subtitle: '唐詩賞析・張志和',
+            url: 'https://jslearnplay.github.io/poetry_fish/',
+            emoji: '🎣'
+          }
+        ]
+      },
+      {
+        subject: '康軒自然',
+        emoji: '🔭',
+        description: '神秘的天空、燃燒與生鏽',
+        items: [
+          {
+            id: 'g5-sci-3',
+            subject: '康軒自然',
+            title: '單元3：神秘的天空',
+            subtitle: '康軒自然・天文觀測',
+            url: 'https://jslearnplay.github.io/G5S1_Sci_Unit3_Sky/',
+            emoji: '🌌'
+          },
+          {
+            id: 'g5-sci-4',
+            subject: '康軒自然',
+            title: '單元4：燃燒與生鏽',
+            subtitle: '康軒自然・化學變化',
+            url: 'https://jslearnplay.github.io/G5S1_Sci_Unit4_burn/',
+            emoji: '🔥'
+          },
+          {
+            id: 'g5-sci-final',
+            subject: '康軒自然',
+            title: '期末重點整理',
+            subtitle: '文本參考：網路',
+            url: 'https://jslearnplay.github.io/G5S1_Sci_FinalExam/',
+            emoji: '📝'
+          }
+        ]
+      },
+      {
+        subject: '康軒社會',
+        emoji: '🗺️',
+        description: '尋根探源與大航海時代的臺灣',
+        items: [
+          {
+            id: 'g5-soc-3',
+            subject: '康軒社會',
+            title: '單元3：尋根探源話臺灣',
+            subtitle: '康軒社會・史前文化與原住民族',
+            url: 'https://jslearnplay.github.io/G5S1_Soc_Unit3_PrehistoricTimes/',
+            emoji: '🏺'
+          },
+          {
+            id: 'g5-soc-4',
+            subject: '康軒社會',
+            title: '單元4：大航海時代的臺灣',
+            subtitle: '康軒社會・國際競逐時期',
+            url: 'https://jslearnplay.github.io/G5S1_Soc_Unit4_DiscoveryAge/',
+            emoji: '⛵'
+          },
+          {
+            id: 'g5-soc-final',
+            subject: '康軒社會',
+            title: '期末重點整理',
+            subtitle: '文本參考：網路',
+            url: 'https://jslearnplay.github.io/G5S1_Soc_Unit3_Unit4/',
+            emoji: '📑'
+          }
+        ]
+      },
+      {
+        subject: 'Reading',
+        emoji: '📘',
+        description: 'English Reading Comprehension',
+        items: [
+          {
+            id: 'g5-read-kidnap',
+            subject: 'Reading',
+            title: 'Kidnap!',
+            subtitle: 'English Reading',
+            url: 'https://jslearnplay.github.io/G5_Kidnap/',
+            emoji: '🕵️'
+          },
+          {
+            id: 'g5-read-u3',
+            subject: 'Reading',
+            title: 'Unit3: Watch Your Finger',
+            subtitle: 'R2R・Unit 3',
+            url: 'https://jslearnplay.github.io/G5_R2R_Unit3_Finger/',
+            emoji: '☝️'
+          },
+          {
+            id: 'g5-read-u4',
+            subject: 'Reading',
+            title: 'Unit4: Will Computers Ever Be Smarter than Humans?',
+            subtitle: 'R2R・Unit 4',
+            url: 'https://jslearnplay.github.io/G5_R2R_Unit4_HumanComputer/',
+            emoji: '🤖'
+          }
+        ]
+      }
+    ];
+
+    const ALL_ITEMS = SUBJECT_SECTIONS.flatMap(sec => sec.items);
+    const FILTERS = ['全部科目', '國語', '唐詩', '康軒自然', '康軒社會', 'Reading'];
+    const STORAGE_KEY = 'g5_final_exam_progress_115s1';
+
+    let currentFilter = '全部科目';
+    let completedSet = new Set();
+    let confettiTriggered = false;
+
+    // ==========================================
+    // 3. localStorage 讀取與儲存進度
+    // ==========================================
+    function loadProgress() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed)) {
+            completedSet = new Set(parsed.filter(id => ALL_ITEMS.some(item => item.id === id)));
+          }
+        }
+      } catch (e) {
+        console.warn('無法讀取進度紀錄：', e);
+      }
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(Array.from(completedSet)));
+      } catch (e) {
+        console.warn('無法儲存進度紀錄：', e);
+      }
+    }
+
+    // ==========================================
+    // 4. 考前倒數計時器（目標：2027-01-12 08:00:00）
+    // ==========================================
+    function updateCountdown() {
+      const targetDate = new Date('2027-01-12T08:00:00').getTime();
+      const now = Date.now();
+      const diff = targetDate - now;
+
+      const labelEl = document.getElementById('countdown-label');
+      const boxesEl = document.getElementById('countdown-boxes');
+      const msgEl = document.getElementById('countdown-message');
+
+      if (diff <= 0) {
+        boxesEl.classList.add('hidden');
+        labelEl.textContent = '🎉 期末考時間到了！';
+        msgEl.textContent = 'G5 挑戰者，相信自己的努力！保持冷靜、細心審題，你一定表現超棒！💪';
+        return;
+      }
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((diff / (1000 * 60)) % 60);
+      const seconds = Math.floor((diff / 1000) % 60);
+
+      document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
+      document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('cd-minutes').textContent = String(minutes).padStart(2, '0');
+      document.getElementById('cd-seconds').textContent = String(seconds).padStart(2, '0');
+    }
+
+    // ==========================================
+    // 5. 渲染科目篩選標籤列
+    // ==========================================
+    function renderFilters() {
+      const container = document.getElementById('filter-container');
+      container.innerHTML = '';
+
+      FILTERS.forEach(filterName => {
+        const isActive = currentFilter === filterName;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = filterName;
+
+        if (isActive) {
+          btn.className = 'px-4 py-2 sm:px-5 sm:py-2.5 rounded-full font-extrabold text-sm sm:text-base bg-slate-900 text-white shadow-md scale-105 transition-all cursor-pointer';
+          if (filterName !== '全部科目' && THEMES[filterName]) {
+            btn.style.backgroundColor = THEMES[filterName].hex;
+          }
+        } else {
+          btn.className = 'px-4 py-2 sm:px-5 sm:py-2.5 rounded-full font-bold text-sm sm:text-base bg-white/95 text-slate-600 border border-slate-300 hover:border-sky-400 hover:text-sky-700 shadow-sm transition-all cursor-pointer';
+        }
+
+        btn.addEventListener('click', () => {
+          currentFilter = filterName;
+          renderFilters();
+          renderSections();
+        });
+
+        container.appendChild(btn);
+      });
+    }
+
+    // ==========================================
+    // 6. 更新頂部總進度條與恭喜徽章
+    // ==========================================
+    function updateProgressUI() {
+      const total = ALL_ITEMS.length;
+      const done = completedSet.size;
+      const percent = total > 0 ? Math.round((done / total) * 100) : 0;
+
+      document.getElementById('progress-text').textContent = `已完成 ${done} / ${total} 關（${percent}%）`;
+      document.getElementById('progress-bar').style.width = `${percent}%`;
+
+      const emojiEl = document.getElementById('progress-emoji');
+      const badgeEl = document.getElementById('progress-badge');
+      const bannerEl = document.getElementById('all-done-banner');
+
+      if (done === total && total > 0) {
+        emojiEl.textContent = '🏆';
+        badgeEl.textContent = '全部挑戰完成！';
+        badgeEl.className = 'inline-flex items-center gap-1.5 bg-teal-600 text-white font-extrabold px-3.5 py-1.5 rounded-full text-xs sm:text-sm shadow-sm';
+        bannerEl.classList.remove('hidden');
+        if (!confettiTriggered) {
+          confettiTriggered = true;
+          launchConfetti();
+        }
+      } else {
+        emojiEl.textContent = done >= Math.ceil(total / 2) ? '⭐' : '🎯';
+        badgeEl.textContent = done === 0 ? '準備出發！' : `還剩 ${total - done} 關，加油！`;
+        badgeEl.className = 'inline-flex items-center gap-1.5 bg-sky-50 text-sky-800 border border-sky-200 font-bold px-3.5 py-1.5 rounded-full text-xs sm:text-sm';
+        bannerEl.classList.add('hidden');
+        confettiTriggered = false;
+      }
+    }
+
+    // ==========================================
+    // 7. 建立單張單元卡片
+    // ==========================================
+    function createCardElement(item, theme) {
+      const isDone = completedSet.has(item.id);
+      const card = document.createElement('article');
+
+      card.className = `card-hover relative flex flex-col justify-between rounded-3xl p-5 border-2 shadow-sm bg-white ${
+        isDone ? 'ring-2 ring-teal-300 border-teal-500' : ''
+      }`;
+      if (!isDone) {
+        card.style.borderColor = theme.borderColor;
+      }
+
+      const doneBadgeHtml = isDone
+        ? `<span class="inline-flex items-center gap-1 bg-teal-600 text-white text-xs font-extrabold px-2.5 py-1 rounded-full shadow-sm shrink-0">✓ 已完成</span>`
+        : '';
+
+      card.innerHTML = `
+        <div>
+          <div class="flex items-start justify-between gap-2 mb-3">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs sm:text-sm font-extrabold"
+                  style="background-color: ${theme.badgeBg}; color: ${theme.hex};">
+              <span>${item.emoji}</span>
+              <span>${item.subject}</span>
+            </span>
+            ${doneBadgeHtml}
+          </div>
+          <h3 class="text-lg sm:text-xl font-black text-slate-800 leading-snug mb-1">
+            ${item.title}
+          </h3>
+          <p class="text-xs sm:text-sm font-semibold text-slate-500 mb-5">
+            ${item.subtitle}
+          </p>
+        </div>
+
+        <div class="flex flex-col gap-2.5 mt-auto">
+          <a href="${item.url}" target="_blank" rel="noopener noreferrer"
+             class="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-2xl text-white font-extrabold text-sm sm:text-base shadow-sm transition-transform active:scale-95 hover:opacity-90"
+             style="background-color: ${theme.hex};">
+            <span>前往學習</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"></path>
+            </svg>
+          </a>
+
+          <label class="w-full flex items-center justify-center gap-2 py-2 px-4 rounded-2xl font-bold text-sm border-2 transition-all cursor-pointer select-none ${
+            isDone
+              ? 'bg-teal-50 border-teal-500 text-teal-800 hover:bg-teal-100'
+              : 'bg-slate-50 border-slate-200 text-slate-600 hover:border-sky-400 hover:text-sky-700'
+          }">
+            <input type="checkbox" data-toggle-id="${item.id}" ${isDone ? 'checked' : ''}
+                   class="w-4 h-4 accent-teal-600 rounded cursor-pointer">
+            <span>${isDone ? '我學會了！（已勾選）' : '我學會了！'}</span>
+          </label>
+        </div>
+      `;
+
+      const checkbox = card.querySelector(`[data-toggle-id="${item.id}"]`);
+      checkbox.addEventListener('change', () => {
+        if (checkbox.checked) {
+          completedSet.add(item.id);
+        } else {
+          completedSet.delete(item.id);
+        }
+        saveProgress();
+        updateProgressUI();
+        renderSections();
+      });
+
+      return card;
+    }
+
+    // ==========================================
+    // 8. 渲染各科目區塊（含右上角完成數）
+    // ==========================================
+    function renderSections() {
+      const container = document.getElementById('sections-container');
+      container.innerHTML = '';
+
+      const visibleSections = currentFilter === '全部科目'
+        ? SUBJECT_SECTIONS
+        : SUBJECT_SECTIONS.filter(sec => sec.subject === currentFilter);
+
+      visibleSections.forEach(sec => {
+        const theme = THEMES[sec.subject];
+        const secEl = document.createElement('div');
+        secEl.className = 'rounded-3xl border p-5 sm:p-6 shadow-md backdrop-blur-sm';
+        secEl.style.backgroundColor = theme.softBg;
+        secEl.style.borderColor = theme.borderColor;
+
+        const secDone = sec.items.filter(i => completedSet.has(i.id)).length;
+        const secTotal = sec.items.length;
+
+        const header = document.createElement('div');
+        header.className = 'flex flex-wrap items-center justify-between gap-2 mb-5';
+        header.innerHTML = `
+          <div class="flex items-center gap-3">
+            <span class="text-2xl sm:text-3xl">${sec.emoji}</span>
+            <div>
+              <h2 class="text-xl sm:text-2xl font-black" style="color: ${theme.hex};">${sec.subject}</h2>
+              <p class="text-xs sm:text-sm font-semibold text-slate-600">${sec.description}</p>
+            </div>
+          </div>
+          <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-extrabold bg-white border border-slate-200 text-slate-700 shadow-sm">
+            <span>已完成</span>
+            <span style="color: ${secDone === secTotal ? '#0f766e' : theme.hex};">${secDone} / ${secTotal}</span>
+          </span>
+        `;
+        secEl.appendChild(header);
+
+        const grid = document.createElement('div');
+        grid.className = 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5';
+        sec.items.forEach(item => {
+          grid.appendChild(createCardElement(item, theme));
+        });
+        secEl.appendChild(grid);
+
+        container.appendChild(secEl);
+      });
+    }
+
+    // ==========================================
+    // 9. 重置進度自訂確認視窗
+    // ==========================================
+    const resetModal = document.getElementById('reset-modal');
+    document.getElementById('reset-btn').addEventListener('click', () => {
+      resetModal.classList.remove('hidden');
+      resetModal.classList.add('flex');
+    });
+    document.getElementById('cancel-reset-btn').addEventListener('click', () => {
+      resetModal.classList.add('hidden');
+      resetModal.classList.remove('flex');
+    });
+    document.getElementById('confirm-reset-btn').addEventListener('click', () => {
+      completedSet.clear();
+      saveProgress();
+      updateProgressUI();
+      renderSections();
+      resetModal.classList.add('hidden');
+      resetModal.classList.remove('flex');
+    });
+
+    // ==========================================
+    // 10. 純 JS / Canvas 彩色紙屑灑花慶祝動畫
+    // ==========================================
+    function launchConfetti() {
+      const canvas = document.getElementById('confetti-canvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const colors = ['#e11d48', '#a21caf', '#0f766e', '#d97706', '#3730a3', '#0284c7', '#facc15'];
+      const particles = Array.from({ length: 150 }, () => ({
+        x: Math.random() * canvas.width,
+        y: -20 - Math.random() * 240,
+        r: 5 + Math.random() * 6,
+        d: 2.2 + Math.random() * 4,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        tiltAngle: 0,
+        tiltSpeed: 0.05 + Math.random() * 0.08
+      }));
+
+      let frames = 0;
+      const maxFrames = 260;
+
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles.forEach(p => {
+          p.tiltAngle += p.tiltSpeed;
+          p.y += p.d;
+          p.x += Math.sin(p.tiltAngle) * 1.5;
+
+          ctx.beginPath();
+          ctx.fillStyle = p.color;
+          ctx.ellipse(p.x, p.y, p.r, p.r * 0.6, p.tiltAngle, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        frames++;
+        if (frames < maxFrames) {
+          requestAnimationFrame(draw);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+      draw();
+    }
+
+    window.addEventListener('resize', () => {
+      const canvas = document.getElementById('confetti-canvas');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    });
+
+    // ==========================================
+    // 11. 初始化啟動
+    // ==========================================
+    window.onload = function () {
+      loadProgress();
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+      renderFilters();
+      updateProgressUI();
+      renderSections();
+    };
+  </script>
+</body>
+</html>
