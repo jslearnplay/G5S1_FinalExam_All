@@ -1,0 +1,1783 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grade 5 — BUZZ 5 Unit 3: Our Community</title>
+  <style>
+    /* ===== Design Tokens & Theme ===== */
+    :root {
+      --purple-700: #6d28d9;
+      --purple-600: #7c3aed;
+      --purple-100: #ede9fe;
+      --purple-50: #f5f3ff;
+      --blue-600: #2563eb;
+      --blue-100: #dbeafe;
+      --blue-50: #eff6ff;
+      --amber-500: #f59e0b;
+      --amber-100: #fef3c7;
+      --amber-50: #fffbeb;
+      --emerald-600: #059669;
+      --emerald-100: #d1fae5;
+      --rose-600: #e11d48;
+      --rose-100: #ffe4e6;
+      --slate-900: #0f172a;
+      --slate-700: #334155;
+      --slate-500: #64748b;
+      --slate-300: #cbd5e1;
+      --slate-200: #e2e8f0;
+      --slate-100: #f1f5f9;
+      --slate-50: #f8fafc;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 8px 20px rgba(109, 40, 217, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background: linear-gradient(135deg, #f5f3ff 0%, #eff6ff 50%, #fffbeb 100%);
+      color: var(--slate-900);
+      min-height: 100vh;
+      line-height: 1.5;
+      padding-bottom: 48px;
+    }
+
+    /* Language Toggle Visibility */
+    body.english-only .zh {
+      display: none !important;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      transition: transform 0.12s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    button:active {
+      transform: scale(0.97);
+    }
+
+    /* ===== Persistent Header ===== */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 2px solid var(--purple-100);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .grade-badge {
+      background: linear-gradient(135deg, var(--purple-700), var(--blue-600));
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.78rem;
+      letter-spacing: 0.04em;
+      padding: 5px 12px;
+      border-radius: 999px;
+      box-shadow: 0 2px 6px rgba(109, 40, 217, 0.28);
+    }
+
+    .app-title {
+      font-size: clamp(1.05rem, 2.5vw, 1.35rem);
+      font-weight: 800;
+      color: var(--purple-700);
+    }
+
+    /* Global Controls */
+    .global-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .segmented-group {
+      display: inline-flex;
+      background: var(--slate-100);
+      padding: 3px;
+      border-radius: 999px;
+      border: 1px solid var(--slate-200);
+    }
+
+    .seg-btn {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--slate-700);
+      padding: 6px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .seg-btn.active {
+      background: var(--purple-600);
+      color: #fff;
+      box-shadow: 0 2px 6px rgba(124, 58, 237, 0.28);
+    }
+
+    .seg-btn.speed.active {
+      background: var(--blue-600);
+      box-shadow: 0 2px 6px rgba(37, 99, 235, 0.28);
+    }
+
+    /* Progress Bar */
+    .progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .progress-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--slate-700);
+      white-space: nowrap;
+    }
+
+    .progress-track {
+      flex: 1;
+      min-width: 140px;
+      height: 10px;
+      background: var(--slate-200);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--purple-600), var(--blue-600), var(--amber-500));
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .progress-pct {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--purple-700);
+      min-width: 42px;
+      text-align: right;
+    }
+
+    /* ===== Navigation Tabs ===== */
+    .tabs-bar {
+      max-width: 1120px;
+      margin: 18px auto 0;
+      padding: 0 16px;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .tabs-bar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab-btn {
+      flex: 1 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      background: #fff;
+      color: var(--slate-700);
+      font-weight: 700;
+      font-size: 0.9rem;
+      border: 2px solid var(--slate-200);
+      box-shadow: var(--shadow-sm);
+      white-space: nowrap;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--purple-600);
+      color: var(--purple-700);
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--purple-700), var(--purple-600));
+      color: #fff;
+      border-color: var(--purple-700);
+      box-shadow: var(--shadow-md);
+    }
+
+    /* ===== Main Container ===== */
+    .main-container {
+      max-width: 1120px;
+      margin: 18px auto 0;
+      padding: 0 16px;
+    }
+
+    .tab-panel {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-card {
+      background: #fff;
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      border: 1px solid var(--slate-200);
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 18px;
+    }
+
+    .section-title {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--purple-700);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-desc {
+      font-size: 0.9rem;
+      color: var(--slate-500);
+      margin-bottom: 14px;
+    }
+
+    /* Generic Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .btn-primary {
+      background: var(--purple-600);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--purple-700); }
+
+    .btn-blue {
+      background: var(--blue-600);
+      color: #fff;
+    }
+    .btn-blue:hover { background: #1d4ed8; }
+
+    .btn-amber {
+      background: var(--amber-500);
+      color: #fff;
+    }
+    .btn-amber:hover { background: #d97706; }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--slate-700);
+      border: 2px solid var(--slate-200);
+    }
+    .btn-outline:hover { border-color: var(--purple-600); color: var(--purple-700); }
+
+    /* ===== Module 1: Vocabulary Flashcards ===== */
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .pill-btn {
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--slate-100);
+      color: var(--slate-700);
+      font-weight: 700;
+      font-size: 0.85rem;
+      border: 2px solid transparent;
+    }
+
+    .pill-btn.active {
+      background: var(--blue-600);
+      color: #fff;
+    }
+
+    .vocab-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 14px;
+    }
+
+    .flashcard {
+      perspective: 1000px;
+      height: 178px;
+      cursor: pointer;
+    }
+
+    .flashcard-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.5s ease;
+      transform-style: preserve-3d;
+    }
+
+    .flashcard.flipped .flashcard-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flashcard-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 2px solid var(--purple-100);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .flashcard-front {
+      background: linear-gradient(160deg, #ffffff 0%, #f5f3ff 100%);
+    }
+
+    .flashcard.viewed .flashcard-front {
+      border-color: #a7f3d0;
+    }
+
+    .flashcard-back {
+      background: linear-gradient(160deg, #eff6ff 0%, #fef3c7 100%);
+      border-color: var(--blue-100);
+      transform: rotateY(180deg);
+    }
+
+    .card-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      width: 100%;
+    }
+
+    .pos-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .pos-noun { background: var(--purple-100); color: var(--purple-700); }
+    .pos-adj { background: var(--amber-100); color: #b45309; }
+    .pos-verb { background: var(--blue-100); color: var(--blue-600); }
+    .pos-receptive { background: var(--emerald-100); color: var(--emerald-600); }
+
+    .viewed-dot {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--emerald-600);
+    }
+
+    .word-text {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--slate-900);
+      word-break: break-word;
+    }
+
+    .tts-btn {
+      flex-shrink: 0;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--blue-600);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.05rem;
+      box-shadow: 0 3px 8px rgba(37, 99, 235, 0.25);
+    }
+
+    .tts-btn:hover {
+      background: #1d4ed8;
+      transform: scale(1.06);
+    }
+
+    .zh-meaning {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--purple-700);
+    }
+
+    .ex-en {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--slate-900);
+      line-height: 1.35;
+    }
+
+    .ex-zh {
+      font-size: 0.78rem;
+      color: var(--slate-700);
+      margin-top: 2px;
+    }
+
+    .flip-hint {
+      font-size: 0.74rem;
+      color: var(--slate-500);
+      font-weight: 600;
+    }
+
+    /* ===== Module 2: Spelling & Handwriting Lab ===== */
+    .lab-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    @media (max-width: 820px) {
+      .lab-grid { grid-template-columns: 1fr; }
+    }
+
+    .lab-panel {
+      background: var(--slate-50);
+      border: 2px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      padding: 16px;
+    }
+
+    .word-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+      max-height: 130px;
+      overflow-y: auto;
+      padding: 4px;
+      background: #fff;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--slate-200);
+    }
+
+    .w-chip {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--slate-100);
+      color: var(--slate-700);
+      border: 1px solid transparent;
+    }
+
+    .w-chip.active {
+      background: var(--purple-600);
+      color: #fff;
+    }
+
+    .w-chip.mastered {
+      background: var(--emerald-100);
+      color: var(--emerald-600);
+      border-color: #6ee7b7;
+    }
+
+    .prompt-box {
+      background: #fff;
+      border: 2px solid var(--purple-100);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .prompt-zh {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--purple-700);
+    }
+
+    .typing-input {
+      width: 100%;
+      padding: 12px 14px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      border: 2px solid var(--slate-300);
+      border-radius: var(--radius-sm);
+      outline: none;
+      margin-bottom: 10px;
+    }
+
+    .typing-input:focus {
+      border-color: var(--purple-600);
+      box-shadow: 0 0 0 3px var(--purple-100);
+    }
+
+    .feedback-banner {
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-top: 10px;
+      display: none;
+    }
+
+    .feedback-banner.ok {
+      display: block;
+      background: var(--emerald-100);
+      color: #065f46;
+    }
+
+    .feedback-banner.err {
+      display: block;
+      background: var(--rose-100);
+      color: #9f1239;
+    }
+
+    .answer-reveal {
+      margin-top: 10px;
+      padding: 10px 14px;
+      background: var(--amber-50);
+      border: 2px dashed var(--amber-500);
+      border-radius: var(--radius-sm);
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #92400e;
+      text-align: center;
+      display: none;
+    }
+
+    .canvas-box {
+      position: relative;
+      width: 100%;
+      height: 220px;
+      background: #fff;
+      border: 2px solid var(--blue-100);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      touch-action: none;
+      margin-bottom: 10px;
+    }
+
+    .canvas-box canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      cursor: crosshair;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* ===== Module 3: Grammar Lab ===== */
+    .grammar-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .g-card {
+      background: var(--purple-50);
+      border: 2px solid var(--purple-100);
+      border-radius: var(--radius-md);
+      padding: 14px;
+    }
+
+    .g-card h3 {
+      font-size: 0.95rem;
+      color: var(--purple-700);
+      margin-bottom: 6px;
+    }
+
+    .g-card p {
+      font-size: 0.9rem;
+      color: var(--slate-700);
+      margin-bottom: 4px;
+    }
+
+    .hl-be {
+      color: var(--rose-600);
+      font-weight: 800;
+      background: var(--rose-100);
+      padding: 1px 6px;
+      border-radius: 6px;
+    }
+
+    .hl-ing {
+      color: var(--blue-600);
+      font-weight: 800;
+      background: var(--blue-100);
+      padding: 1px 6px;
+      border-radius: 6px;
+    }
+
+    .builder-group {
+      margin-bottom: 12px;
+    }
+
+    .builder-label {
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--slate-700);
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .builder-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .b-opt {
+      padding: 8px 13px;
+      border-radius: 999px;
+      background: var(--slate-100);
+      color: var(--slate-700);
+      font-weight: 700;
+      font-size: 0.86rem;
+      border: 2px solid transparent;
+    }
+
+    .b-opt.active {
+      background: var(--purple-600);
+      color: #fff;
+    }
+
+    .sentence-output {
+      margin-top: 14px;
+      padding: 18px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, #f5f3ff, #eff6ff);
+      border: 2px solid var(--purple-100);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .built-text {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--slate-900);
+    }
+
+    /* ===== Module 4: Story & Reading ===== */
+    .timeline {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .tl-card {
+      flex: 1 1 130px;
+      padding: 12px;
+      border-radius: var(--radius-md);
+      background: var(--slate-50);
+      border: 2px solid var(--slate-200);
+      text-align: center;
+      font-weight: 800;
+      color: var(--slate-700);
+    }
+
+    .tl-card.active {
+      background: var(--amber-100);
+      border-color: var(--amber-500);
+      color: #92400e;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .tl-arrow {
+      font-size: 1.2rem;
+      color: var(--purple-600);
+      font-weight: 800;
+    }
+
+    .story-detail {
+      background: var(--amber-50);
+      border: 2px solid var(--amber-100);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .reading-passage {
+      background: var(--blue-50);
+      border: 2px solid var(--blue-100);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      font-size: 1.02rem;
+      line-height: 1.9;
+      color: var(--slate-900);
+    }
+
+    .kw-bubble {
+      display: inline-block;
+      background: var(--amber-100);
+      color: #92400e;
+      font-weight: 800;
+      padding: 1px 7px;
+      border-radius: 6px;
+      border-bottom: 2px solid var(--amber-500);
+      cursor: pointer;
+    }
+
+    .kw-bubble:hover {
+      background: var(--amber-500);
+      color: #fff;
+    }
+
+    .tooltip-bar {
+      margin-top: 12px;
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      background: var(--purple-700);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.95rem;
+      display: none;
+    }
+
+    /* ===== Module 5: Interactive Quiz ===== */
+    .quiz-section {
+      margin-bottom: 20px;
+      padding-bottom: 16px;
+      border-bottom: 2px dashed var(--slate-200);
+    }
+
+    .quiz-section:last-of-type {
+      border-bottom: none;
+    }
+
+    .quiz-item {
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      margin-bottom: 10px;
+    }
+
+    .quiz-q {
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--slate-900);
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .q-opt-btn {
+      padding: 7px 14px;
+      border-radius: var(--radius-sm);
+      background: #fff;
+      border: 2px solid var(--slate-300);
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--slate-700);
+    }
+
+    .q-opt-btn.selected {
+      background: var(--blue-100);
+      border-color: var(--blue-600);
+      color: var(--blue-600);
+    }
+
+    .q-opt-btn.correct {
+      background: var(--emerald-100);
+      border-color: var(--emerald-600);
+      color: #065f46;
+    }
+
+    .q-opt-btn.wrong {
+      background: var(--rose-100);
+      border-color: var(--rose-600);
+      color: #9f1239;
+    }
+
+    .q-exp {
+      margin-top: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      display: none;
+    }
+
+    .score-box {
+      padding: 16px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, var(--purple-700), var(--blue-600));
+      color: #fff;
+      font-size: 1.15rem;
+      font-weight: 800;
+      text-align: center;
+      margin-top: 12px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <!-- Persistent Header -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="header-top">
+        <div class="brand">
+          <span class="grade-badge">Grade 5</span>
+          <h1 class="app-title">BUZZ 5 Unit 3: Our Community</h1>
+        </div>
+        <div class="global-controls">
+          <div class="segmented-group" role="group" aria-label="Language mode">
+            <button type="button" class="seg-btn active" id="langBiBtn" onclick="setLangMode('bi')">中英對照</button>
+            <button type="button" class="seg-btn" id="langEnBtn" onclick="setLangMode('en')">Only English</button>
+          </div>
+          <div class="segmented-group" role="group" aria-label="Speech speed">
+            <button type="button" class="seg-btn speed" id="rate075Btn" onclick="setSpeechRate(0.75)">0.75x</button>
+            <button type="button" class="seg-btn speed active" id="rate1Btn" onclick="setSpeechRate(1)">1x</button>
+          </div>
+        </div>
+      </div>
+      <div class="progress-wrap">
+        <span class="progress-label">🚀 <span class="zh">學習總進度</span><span style="margin-left:4px;">Progress</span></span>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <span class="progress-pct" id="progressPct">0%</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Navigation Tabs -->
+  <nav class="tabs-bar" aria-label="Learning modules">
+    <button type="button" class="tab-btn active" data-tab="vocab" onclick="switchTab('vocab')">
+      📇 <span class="zh">單字閃卡與發音區</span><span>Vocabulary</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="spelling" onclick="switchTab('spelling')">
+      ✍️ <span class="zh">手寫/拼寫測驗專區</span><span>Spelling Lab</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="grammar" onclick="switchTab('grammar')">
+      🧠 <span class="zh">文法互動特訓</span><span>Grammar Lab</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="reading" onclick="switchTab('reading')">
+      📖 <span class="zh">閱讀與故事劇場</span><span>Story & Reading</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="quiz" onclick="switchTab('quiz')">
+      🏆 <span class="zh">綜合練習題庫</span><span>Quiz</span>
+    </button>
+  </nav>
+
+  <main class="main-container">
+    <!-- Module 1: Vocabulary Hub -->
+    <section id="tab-vocab" class="tab-panel active">
+      <div class="section-card">
+        <h2 class="section-title">📇 <span class="zh">單字閃卡與發音區</span><span>Vocabulary Hub</span></h2>
+        <p class="section-desc">
+          <span class="zh">點擊卡片翻面查看中文與例句；點擊右側喇叭按鈕可朗讀單字或例句。</span>
+          Tap a card to flip it. Tap the speaker icon on the right to listen.
+        </p>
+        <div class="filter-pills" id="vocabFilters">
+          <button type="button" class="pill-btn active" onclick="filterVocab('all', this)">全部 (All)</button>
+          <button type="button" class="pill-btn" onclick="filterVocab('noun', this)">名詞 (Nouns)</button>
+          <button type="button" class="pill-btn" onclick="filterVocab('adj', this)">形容詞 (Adjectives)</button>
+          <button type="button" class="pill-btn" onclick="filterVocab('verb', this)">動詞片語 (Verbs)</button>
+          <button type="button" class="pill-btn" onclick="filterVocab('receptive', this)">補充單字 (Receptive)</button>
+        </div>
+        <div class="vocab-grid" id="vocabGrid"></div>
+      </div>
+    </section>
+
+    <!-- Module 2: Spelling & Handwriting Lab -->
+    <section id="tab-spelling" class="tab-panel">
+      <div class="section-card">
+        <h2 class="section-title">✍️ <span class="zh">手寫/拼寫測驗專區 (28 必背單字)</span><span>Spelling & Handwriting Lab</span></h2>
+        <p class="section-desc">
+          <span class="zh">點選單字、聽發音並練習打字或用滑鼠/手指在右側白板手寫。</span>
+          Listen to the audio, type the word, or practice handwriting on the canvas.
+        </p>
+
+        <div class="word-chips" id="spellingChips"></div>
+
+        <div class="lab-grid">
+          <!-- Left: Typing Quiz -->
+          <div class="lab-panel">
+            <div class="card-row" style="margin-bottom:10px;">
+              <strong id="spellCounter" style="color:var(--purple-700);">1 / 28</strong>
+              <span id="spellMasteredCount" style="font-size:0.85rem;font-weight:700;color:var(--emerald-600);">Mastered: 0 / 28</span>
+            </div>
+            <div class="prompt-box">
+              <div>
+                <div class="zh prompt-zh" id="spellPromptZh">圖書館員</div>
+                <div style="font-size:0.85rem;color:var(--slate-500);font-weight:600;" id="spellHintMeta">Listen and spell the word</div>
+              </div>
+              <button type="button" class="tts-btn" title="Listen" onclick="speakCurrentSpellWord()">🔊</button>
+            </div>
+            <input type="text" id="spellInput" class="typing-input" placeholder="Type the English word here..." autocomplete="off" onkeydown="if(event.key==='Enter') checkSpelling()" />
+            <div class="btn-row">
+              <button type="button" class="btn btn-primary" onclick="checkSpelling()">✅ Check</button>
+              <button type="button" class="btn btn-amber" onclick="toggleSpellAnswer()">👁️ <span class="zh">顯示/隱藏答案</span> Answer</button>
+              <button type="button" class="btn btn-outline" onclick="nextSpellWord()">Next ➔</button>
+              <button type="button" class="btn btn-outline" onclick="randomSpellWord()">🎲 Random</button>
+            </div>
+            <div id="spellFeedback" class="feedback-banner"></div>
+            <div id="spellAnswerReveal" class="answer-reveal"></div>
+          </div>
+
+          <!-- Right: Handwriting Canvas -->
+          <div class="lab-panel">
+            <div class="card-row" style="margin-bottom:10px;">
+              <strong style="color:var(--blue-600);">🖊️ <span class="zh">手寫練習白板</span> Handwriting Pad</strong>
+              <span style="font-size:0.78rem;color:var(--slate-500);font-weight:600;">Mouse & Touch</span>
+            </div>
+            <div class="canvas-box">
+              <canvas id="hwCanvas"></canvas>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn btn-outline" id="penModeBtn" onclick="setDrawMode('pen')">✏️ Pen</button>
+              <button type="button" class="btn btn-outline" id="eraserModeBtn" onclick="setDrawMode('eraser')">🧽 Eraser</button>
+              <button type="button" class="btn btn-outline" onclick="undoCanvas()">↩️ Undo</button>
+              <button type="button" class="btn btn-blue" onclick="clearCanvas()">🗑️ Clear</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Module 3: Grammar Lab -->
+    <section id="tab-grammar" class="tab-panel">
+      <div class="section-card">
+        <h2 class="section-title">🧠 <span class="zh">文法互動特訓：過去進行式</span><span>Grammar Lab: Past Progressive</span></h2>
+        <p class="section-desc">
+          <span class="zh">過去進行式結構：<span class="hl-be">was / were</span> + <span class="hl-ing">V-ing</span>，表示過去某個時刻正在進行的動作。</span>
+          Use <span class="hl-be">was / were</span> + <span class="hl-ing">V-ing</span> for ongoing actions in the past.
+        </p>
+        <div class="grammar-cards">
+          <div class="g-card">
+            <h3>✅ Affirmative <span class="zh">肯定句</span></h3>
+            <p>She <span class="hl-be">was</span> <span class="hl-ing">baking</span> cupcakes.</p>
+            <p>They <span class="hl-be">were</span> <span class="hl-ing">eating</span> dinner.</p>
+          </div>
+          <div class="g-card">
+            <h3>❌ Negative <span class="zh">否定句</span></h3>
+            <p>She <span class="hl-be">wasn't</span> <span class="hl-ing">playing</span> her guitar.</p>
+            <p>You <span class="hl-be">weren't</span> <span class="hl-ing">watching</span> TV.</p>
+          </div>
+          <div class="g-card">
+            <h3>❓ Yes / No Questions <span class="zh">疑問句</span></h3>
+            <p><span class="hl-be">Was</span> he <span class="hl-ing">buying</span> bread? — No, he wasn't.</p>
+            <p><span class="hl-be">Were</span> they <span class="hl-ing">working</span>? — Yes, they were.</p>
+          </div>
+          <div class="g-card">
+            <h3>🔎 Wh- Questions <span class="zh">問句</span></h3>
+            <p>What <span class="hl-be">was</span> she <span class="hl-ing">doing</span>?</p>
+            <p>She <span class="hl-be">was</span> <span class="hl-ing">cutting</span> hair.</p>
+          </div>
+        </div>
+
+        <h3 style="color:var(--purple-700);margin-bottom:10px;font-size:1.05rem;">🎛️ <span class="zh">互動造句機</span> Interactive Sentence Builder</h3>
+        <div class="builder-group">
+          <span class="builder-label">1. Subject <span class="zh">(主詞)</span></span>
+          <div class="builder-options" id="builderSubjects"></div>
+        </div>
+        <div class="builder-group">
+          <span class="builder-label">2. Action <span class="zh">(動作)</span></span>
+          <div class="builder-options" id="builderActions"></div>
+        </div>
+        <div class="builder-group">
+          <span class="builder-label">3. Time <span class="zh">(時間)</span></span>
+          <div class="builder-options" id="builderTimes"></div>
+        </div>
+
+        <div class="sentence-output">
+          <div>
+            <div class="built-text" id="builtSentenceHtml"></div>
+            <div class="zh" id="builtSentenceZh" style="font-size:0.9rem;color:var(--slate-700);margin-top:4px;font-weight:600;"></div>
+          </div>
+          <button type="button" class="tts-btn" title="Read sentence" onclick="speakBuiltSentence()">🔊</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Module 4: Story & Reading -->
+    <section id="tab-reading" class="tab-panel">
+      <div class="section-card">
+        <h2 class="section-title">🎭 The Honest Waiter <span class="zh">互動時間軸</span></h2>
+        <p class="section-desc">
+          <span class="zh">點擊每位角色卡片，看看他們當時正在做什麼。</span>
+          Click each character to see what they were doing in the chain of lateness.
+        </p>
+        <div class="timeline" id="storyTimeline"></div>
+        <div class="story-detail">
+          <div>
+            <div id="storyDetailTitle" style="font-weight:800;color:var(--purple-700);margin-bottom:4px;"></div>
+            <div id="storyDetailEn" style="font-size:1.05rem;font-weight:700;"></div>
+            <div id="storyDetailZh" class="zh" style="font-size:0.9rem;color:var(--slate-700);margin-top:3px;"></div>
+          </div>
+          <button type="button" class="tts-btn" title="Listen" onclick="speakStoryStep()">🔊</button>
+        </div>
+      </div>
+
+      <div class="section-card">
+        <div class="card-row" style="margin-bottom:8px;flex-wrap:wrap;">
+          <h2 class="section-title" style="margin-bottom:0;">🏛️ Old Architecture in My City <span class="zh">(新加坡)</span></h2>
+          <button type="button" class="btn btn-blue" onclick="speakPassage()">🔊 Read Aloud</button>
+        </div>
+        <p class="section-desc">
+          <span class="zh">點擊黃色標記單字，顯示中文解釋。</span>
+          Click the highlighted words to see their definitions.
+        </p>
+        <div class="reading-passage" id="readingPassage">
+          Chinese, Indian, Malay, and Singaporean people all live together in Singapore. Singapore is a city with many
+          <span class="kw-bubble" onclick="showKw('skyscrapers', '摩天大樓（高聳的現代建築）')">skyscrapers</span>,
+          but it also has
+          <span class="kw-bubble" onclick="showKw('neighborhood', '社區（鄰近的居住區域）')">neighborhoods</span>
+          with old
+          <span class="kw-bubble" onclick="showKw('architecture', '建築（學）/ 建築風格')">architecture</span>.
+          <br /><br />
+          Most people in Singapore live in
+          <span class="kw-bubble" onclick="showKw('apartments', '公寓（大樓裡的住家）')">apartments</span>.
+          But in Chinese neighborhoods you can see old “<span class="kw-bubble" onclick="showKw('shophouses', '店屋（一樓開店、樓上住家的特色建築）')">shophouses</span>,”
+          that usually have two
+          <span class="kw-bubble" onclick="showKw('floor', '樓層 / 地板')">floors</span>.
+          The store is on the first — or ground — floor and people live on the second floor. They are painted with beautiful colors.
+          <br /><br />
+          The Malay culture is the oldest in Singapore. Visit the Malay
+          <span class="kw-bubble" onclick="showKw('heritage', '遺產 / 文化遺產')">Heritage</span>
+          Center to learn about the culture. A long time ago, the center was a
+          <span class="kw-bubble" onclick="showKw('palace', '宮殿（王室或貴族居住的華麗建築）')">palace</span>.
+        </div>
+        <div class="tooltip-bar" id="kwTooltipBar"></div>
+      </div>
+    </section>
+
+    <!-- Module 5: Interactive Quiz -->
+    <section id="tab-quiz" class="tab-panel">
+      <div class="section-card">
+        <h2 class="section-title">🏆 <span class="zh">綜合練習題庫</span><span>Interactive Quiz</span></h2>
+        <p class="section-desc">
+          <span class="zh">點選答案後按下「批改」即可查看分數與解析。</span>
+          Select your answers and click Grade Quiz to see explanations and your score.
+        </p>
+        <div id="quizContainer"></div>
+        <div class="btn-row" style="margin-top:16px;">
+          <button type="button" class="btn btn-primary" onclick="gradeQuiz()">✅ Grade Quiz <span class="zh">批改</span></button>
+          <button type="button" class="btn btn-outline" onclick="resetQuiz()">🔄 Reset Quiz</button>
+        </div>
+        <div id="quizScoreBox" class="score-box"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    /* ===== Data Sets ===== */
+    const VOCAB_DATA = [
+      // Nouns (28)
+      { word: "librarian", pos: "noun", zh: "圖書館員", ex: "The librarian is putting away books.", exZh: "圖書館員正在把書放回書架。" },
+      { word: "waiter", pos: "noun", zh: "服務生（男）", ex: "The waiter brought food to the table.", exZh: "服務生把食物送到桌上。" },
+      { word: "barber", pos: "noun", zh: "理髮師（男）", ex: "The barber was cutting hair.", exZh: "理髮師正在剪頭髮。" },
+      { word: "baker", pos: "noun", zh: "烘焙師", ex: "The baker was baking cupcakes.", exZh: "烘焙師正在烤杯子蛋糕。" },
+      { word: "photographer", pos: "noun", zh: "攝影師", ex: "The photographer was taking photos.", exZh: "攝影師正在拍照。" },
+      { word: "journalist", pos: "noun", zh: "記者", ex: "A journalist interviews people for news.", exZh: "記者為了新聞採訪人們。" },
+      { word: "mayor", pos: "noun", zh: "市長", ex: "The mayor was talking to firefighters.", exZh: "市長正在和消防員說話。" },
+      { word: "dentist", pos: "noun", zh: "牙醫", ex: "The waiter called the dentist.", exZh: "服務生打電話給牙醫。" },
+      { word: "nurse", pos: "noun", zh: "護理師", ex: "The nurse takes care of people.", exZh: "護理師照顧人們。" },
+      { word: "firefighter", pos: "noun", zh: "消防員", ex: "Firefighters put out fires.", exZh: "消防員滅火。" },
+      { word: "library", pos: "noun", zh: "圖書館", ex: "I went to the city library.", exZh: "我去了市立圖書館。" },
+      { word: "hospital", pos: "noun", zh: "醫院", ex: "The doctor works at the hospital.", exZh: "醫生在醫院工作。" },
+      { word: "scissors", pos: "noun", zh: "剪刀", ex: "A barber needs good scissors.", exZh: "理髮師需要一把好剪刀。" },
+      { word: "karate", pos: "noun", zh: "空手道", ex: "She was doing karate in the living room.", exZh: "她正在客廳練空手道。" },
+      { word: "oven", pos: "noun", zh: "烤箱", ex: "Bakers use ovens to bake bread.", exZh: "烘焙師用烤箱烤麵包。" },
+      { word: "palace", pos: "noun", zh: "宮殿", ex: "A long time ago, the center was a palace.", exZh: "很久以前，這座中心是一座宮殿。" },
+      { word: "barbershop", pos: "noun", zh: "理髮店", ex: "Lisa visited the barbershop.", exZh: "Lisa 去了理髮店。" },
+      { word: "bakery", pos: "noun", zh: "麵包店 / 烘焙坊", ex: "My class went to Glenville Bakery.", exZh: "我們班去了 Glenville 烘焙坊。" },
+      { word: "fire station", pos: "noun", zh: "消防局", ex: "The firefighters work at the fire station.", exZh: "消防員在消防局工作。" },
+      { word: "floor", pos: "noun", zh: "樓層 / 地板", ex: "People live on the second floor.", exZh: "人們住在二樓。" },
+      { word: "skyscraper", pos: "noun", zh: "摩天大樓", ex: "Singapore has many tall skyscrapers.", exZh: "新加坡有很多高聳的摩天大樓。" },
+      { word: "apartment", pos: "noun", zh: "公寓", ex: "Most people in Singapore live in apartments.", exZh: "新加坡大部分的人住在公寓裡。" },
+      { word: "architect", pos: "noun", zh: "建築師", ex: "The architect was designing houses.", exZh: "建築師正在設計房子。" },
+      { word: "architecture", pos: "noun", zh: "建築（學）/ 建築風格", ex: "You can see colorful architecture.", exZh: "你可以看到色彩繽紛的建築。" },
+      { word: "doctor", pos: "noun", zh: "醫生", ex: "The doctor helps sick people.", exZh: "醫生幫助生病的人。" },
+      { word: "shophouse", pos: "noun", zh: "店屋", ex: "Old shophouses usually have two floors.", exZh: "老店屋通常有兩層樓。" },
+      { word: "magazine", pos: "noun", zh: "雜誌", ex: "He was reading a magazine.", exZh: "他正在看一本雜誌。" },
+      { word: "uniform", pos: "noun", zh: "制服", ex: "Firefighters wear a special uniform.", exZh: "消防員穿著特別的制服。" },
+      // Adjectives (2)
+      { word: "brave", pos: "adj", zh: "勇敢的", ex: "Firefighters are strong and brave.", exZh: "消防員強壯又勇敢。" },
+      { word: "honest", pos: "adj", zh: "誠實的", ex: "You are an honest man.", exZh: "你是一個誠實的人。" },
+      // Verbs (10)
+      { word: "serve (food)", pos: "verb", zh: "端上（食物）", ex: "Waiters serve food in restaurants.", exZh: "服務生在餐廳端上食物。" },
+      { word: "take (orders)", pos: "verb", zh: "點餐", ex: "He can take orders quickly.", exZh: "他能很快地幫客人點餐。" },
+      { word: "keep safe", pos: "verb", zh: "保護安全", ex: "Firefighters fight fires and keep us safe.", exZh: "消防員滅火並保護我們安全。" },
+      { word: "bring (food)", pos: "verb", zh: "送來（食物）", ex: "The waiter was bringing the food.", exZh: "服務生正在送來食物。" },
+      { word: "interview (people)", pos: "verb", zh: "採訪（人）", ex: "A journalist was interviewing people.", exZh: "記者正在採訪民眾。" },
+      { word: "put out (fires)", pos: "verb", zh: "滅火", ex: "Firefighters were putting out a fire.", exZh: "消防員正在滅火。" },
+      { word: "put away (books)", pos: "verb", zh: "把書收好", ex: "The librarian was putting away books.", exZh: "圖書館員正在把書收好。" },
+      { word: "design (houses)", pos: "verb", zh: "設計房子", ex: "She was designing houses.", exZh: "她正在設計房子。" },
+      { word: "take care of", pos: "verb", zh: "照顧", ex: "The nurse was taking care of her child.", exZh: "護理師正在照顧她的孩子。" },
+      { word: "run by", pos: "verb", zh: "跑過去", ex: "A firefighter ran by.", exZh: "一名消防員跑了過去。" },
+      // Receptive (3)
+      { word: "neighborhood", pos: "receptive", zh: "社區", ex: "Little India is a colorful neighborhood.", exZh: "小印度是一個色彩繽紛的社區。" },
+      { word: "restaurant", pos: "receptive", zh: "餐廳", ex: "The waiter arrived at the restaurant.", exZh: "服務生到達了餐廳。" },
+      { word: "heritage", pos: "receptive", zh: "遺產 / 文化遺產", ex: "Visit the Malay Heritage Center.", exZh: "參觀馬來文化遺產中心。" }
+    ];
+
+    const REQUIRED_WORDS = [
+      "librarian", "waiter", "barber", "baker", "photographer", "journalist", "mayor", "dentist", "nurse", "firefighter",
+      "library", "hospital", "scissors", "karate", "oven", "palace", "barbershop", "bakery", "fire station", "floor",
+      "skyscraper", "apartment", "architect", "architecture", "doctor", "shophouse", "magazine", "uniform"
+    ];
+
+    const GRAMMAR_SUBJECTS = [
+      { label: "The barber", be: "was", zh: "理髮師" },
+      { label: "The baker", be: "was", zh: "烘焙師" },
+      { label: "The mayor", be: "was", zh: "市長" },
+      { label: "Journalists", be: "were", zh: "記者們" },
+      { label: "The students", be: "were", zh: "學生們" }
+    ];
+
+    const GRAMMAR_ACTIONS = [
+      { label: "cutting hair", zh: "剪頭髮" },
+      { label: "baking cupcakes", zh: "烤杯子蛋糕" },
+      { label: "talking to firefighters", zh: "和消防員說話" },
+      { label: "asking questions", zh: "問問題" },
+      { label: "standing in the kitchen", zh: "站在廚房裡" }
+    ];
+
+    const GRAMMAR_TIMES = [
+      { label: "at 9:00 a.m.", zh: "在早上九點" },
+      { label: "yesterday", zh: "昨天" },
+      { label: "when Lisa visited", zh: "當 Lisa 拜訪時" }
+    ];
+
+    const STORY_STEPS = [
+      { name: "Waiter", zhName: "服務生", en: "His teeth didn't feel good, so he called the dentist and ran to work late.", zh: "他的牙齒不舒服，打給牙醫後匆忙趕去上班遲到了。" },
+      { name: "Barber", zhName: "理髮師", en: "The barber was sitting at a table when the waiter arrived at the restaurant.", zh: "服務生到餐廳時，理髮師正坐在餐桌旁等待。" },
+      { name: "Photographer", zhName: "攝影師", en: "The photographer was sitting in the chair when the barber arrived at his barbershop.", zh: "理髮師回到理髮店時，攝影師正坐在椅子上等。" },
+      { name: "Mayor", zhName: "市長", en: "The mayor was waiting for the photographer and became late for the dentist.", zh: "市長等攝影師等到遲到了，結果看牙醫也遲到了。" },
+      { name: "Dentist", zhName: "牙醫", en: "The mayor and the waiter arrived at the dentist at the same time. The mayor praised the honest waiter.", zh: "市長和服務生同時到達牙醫診所，市長稱讚服務生很誠實。" }
+    ];
+
+    const QUIZ_SECTIONS = [
+      {
+        title: "1. 職業配對填空 (Jobs)",
+        items: [
+          { id: "j1", q: "A ____ works with flour.", opts: ["baker", "waiter", "barber"], ans: "baker", exp: "烘焙師 (baker) 使用麵粉做麵包和蛋糕。" },
+          { id: "j2", q: "A ____ serves food.", opts: ["librarian", "waiter", "journalist"], ans: "waiter", exp: "服務生 (waiter) 負責端上食物。" },
+          { id: "j3", q: "A ____ writes news.", opts: ["journalist", "photographer", "baker"], ans: "journalist", exp: "記者 (journalist) 負責採訪與撰寫新聞。" },
+          { id: "j4", q: "A ____ works with a camera.", opts: ["barber", "librarian", "photographer"], ans: "photographer", exp: "攝影師 (photographer) 使用相機拍照。" },
+          { id: "j5", q: "A ____ works with a lot of books.", opts: ["librarian", "waiter", "baker"], ans: "librarian", exp: "圖書館員 (librarian) 管理很多書。" },
+          { id: "j6", q: "A ____ works with people's hair.", opts: ["journalist", "barber", "photographer"], ans: "barber", exp: "理髮師 (barber) 幫人剪頭髮。" }
+        ]
+      },
+      {
+        title: "2. 過去進行式克漏字與問答 (Past Progressive)",
+        items: [
+          { id: "g1", q: "Joseph's class went to Glenville Bakery. Hilda ____ cupcakes.", opts: ["was baking", "were baking", "baking"], ans: "was baking", exp: "主詞 Hilda 是單數，搭配 was + V-ing。" },
+          { id: "g2", q: "Was Mr. Kwan buying bread? No, he ____.", opts: ["wasn't", "weren't", "was"], ans: "wasn't", exp: "肯定/否定簡答：Was he...? -> No, he wasn't." },
+          { id: "g3", q: "Were the students watching Hilda? Yes, they ____.", opts: ["was", "were", "weren't"], ans: "were", exp: "Were they...? -> Yes, they were." },
+          { id: "g4", q: "Where ____ the students standing? They were standing in the kitchen.", opts: ["was", "were", "is"], ans: "were", exp: "the students 為複數，搭配 were。" }
+        ]
+      },
+      {
+        title: "3. 故事閱讀理解 True / False (The Honest Waiter)",
+        items: [
+          { id: "t1", q: "The waiter was late because he worked too hard.", opts: ["True", "False"], ans: "False", exp: "他遲到是因為牙齒不舒服 (his teeth didn't feel good)。" },
+          { id: "t2", q: "The barber came to the restaurant before the waiter.", opts: ["True", "False"], ans: "True", exp: "服務生到達時，理髮師已經在等了。" },
+          { id: "t3", q: "The photographer came to the barbershop before the barber.", opts: ["True", "False"], ans: "True", exp: "理髮師回到理髮店時，攝影師已經坐在椅子上等了。" },
+          { id: "t4", q: "The waiter came to the dentist before the mayor.", opts: ["True", "False"], ans: "False", exp: "兩人是同時到達 (at the same time)。" },
+          { id: "t5", q: "The dentist helped the mayor first.", opts: ["True", "False"], ans: "False", exp: "市長讓服務生先看牙醫，自己明天再來。" },
+          { id: "t6", q: "The mayor thought that the waiter was an honest man.", opts: ["True", "False"], ans: "True", exp: "市長說 You are an honest man。" }
+        ]
+      },
+      {
+        title: "4. 新加坡文章填空 (Singapore Reading)",
+        items: [
+          { id: "s1", q: "Singapore has many tall ____.", opts: ["skyscrapers", "apartments", "floors"], ans: "skyscrapers", exp: "新加坡有許多高聳的摩天大樓。" },
+          { id: "s2", q: "Many people live in ____.", opts: ["neighborhood", "apartments", "floors"], ans: "apartments", exp: "多數人住在公寓 (apartments)。" },
+          { id: "s3", q: "Little India is a ____ that has colorful architecture.", opts: ["neighborhood", "skyscrapers", "floors"], ans: "neighborhood", exp: "小印度是一個色彩繽紛的社區。" },
+          { id: "s4", q: "Shophouses are places with two ____.", opts: ["neighborhood", "apartments", "floors"], ans: "floors", exp: "店屋通常有兩層樓 (two floors)。" }
+        ]
+      }
+    ];
+
+    /* ===== State & Storage Helpers ===== */
+    const STORAGE_KEY = "buzz5_u3_state_v1";
+    let state = {
+      viewedVocab: [],
+      masteredSpell: [],
+      quizScore: 0,
+      quizTotal: 20,
+      quizDone: false
+    };
+    let speechRate = 1.0;
+    let langMode = "bi";
+    let currentVocabFilter = "all";
+    let currentSpellIdx = 0;
+    let selSubj = 0, selAct = 0, selTime = 0;
+    let activeStoryIdx = 0;
+    let userQuizAnswers = {};
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === "object") {
+            state.viewedVocab = Array.isArray(parsed.viewedVocab) ? parsed.viewedVocab : [];
+            state.masteredSpell = Array.isArray(parsed.masteredSpell) ? parsed.masteredSpell : [];
+            state.quizScore = Number(parsed.quizScore) || 0;
+            state.quizDone = Boolean(parsed.quizDone);
+          }
+        }
+      } catch (e) {
+        // Ignore storage errors in restricted contexts
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        // Ignore storage errors in restricted contexts
+      }
+      updateProgressBar();
+    }
+
+    function updateProgressBar() {
+      const vocabPct = Math.min(1, state.viewedVocab.length / VOCAB_DATA.length);
+      const spellPct = Math.min(1, state.masteredSpell.length / REQUIRED_WORDS.length);
+      const quizPct = state.quizDone ? Math.min(1, state.quizScore / state.quizTotal) : 0;
+      const totalPct = Math.round(((vocabPct + spellPct + quizPct) / 3) * 100);
+      document.getElementById("progressFill").style.width = totalPct + "%";
+      document.getElementById("progressPct").textContent = totalPct + "%";
+    }
+
+    /* ===== Safe Web Speech API (TTS) ===== */
+    function speakText(text) {
+      if (!("speechSynthesis" in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(String(text || ""));
+        utter.lang = "en-US";
+        utter.rate = speechRate === 0.75 ? 0.75 : 1.0;
+        window.speechSynthesis.speak(utter);
+      } catch (e) {
+        // Safe fallback
+      }
+    }
+
+    /* ===== Global Controls & Tabs ===== */
+    function setLangMode(mode) {
+      langMode = mode;
+      document.body.classList.toggle("english-only", mode === "en");
+      document.getElementById("langBiBtn").classList.toggle("active", mode === "bi");
+      document.getElementById("langEnBtn").classList.toggle("active", mode === "en");
+    }
+
+    function setSpeechRate(rate) {
+      speechRate = rate === 0.75 ? 0.75 : 1.0;
+      document.getElementById("rate075Btn").classList.toggle("active", speechRate === 0.75);
+      document.getElementById("rate1Btn").classList.toggle("active", speechRate === 1.0);
+    }
+
+    function switchTab(tabName) {
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.tab === tabName);
+      });
+      document.querySelectorAll(".tab-panel").forEach(panel => {
+        panel.classList.toggle("active", panel.id === "tab-" + tabName);
+      });
+      if (tabName === "spelling") {
+        setTimeout(resizeCanvas, 50);
+      }
+    }
+
+    /* ===== Module 1: Vocabulary Flashcards ===== */
+    function filterVocab(cat, btn) {
+      currentVocabFilter = cat;
+      document.querySelectorAll("#vocabFilters .pill-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderVocab();
+    }
+
+    function renderVocab() {
+      const grid = document.getElementById("vocabGrid");
+      const list = currentVocabFilter === "all"
+        ? VOCAB_DATA
+        : VOCAB_DATA.filter(item => item.pos === currentVocabFilter);
+
+      grid.innerHTML = "";
+      list.forEach(item => {
+        const isViewed = state.viewedVocab.includes(item.word);
+        const card = document.createElement("div");
+        card.className = "flashcard" + (isViewed ? " viewed" : "");
+        card.onclick = () => {
+          card.classList.toggle("flipped");
+          if (!state.viewedVocab.includes(item.word)) {
+            state.viewedVocab.push(item.word);
+            card.classList.add("viewed");
+            saveState();
+          }
+        };
+
+        const posClass = "pos-" + item.pos;
+        card.innerHTML = `
+          <div class="flashcard-inner">
+            <div class="flashcard-face flashcard-front">
+              <div class="card-row">
+                <span class="pos-badge ${posClass}">${item.pos}</span>
+                <span class="viewed-dot">${isViewed ? "✓" : ""}</span>
+              </div>
+              <div class="card-row">
+                <div class="word-text">${item.word}</div>
+                <button type="button" class="tts-btn" aria-label="Speak ${item.word}">🔊</button>
+              </div>
+              <div class="flip-hint"><span class="zh">點擊翻面 · </span>Tap to flip</div>
+            </div>
+            <div class="flashcard-face flashcard-back">
+              <div class="zh zh-meaning">${item.zh}</div>
+              <div class="card-row" style="align-items:flex-end;">
+                <div style="flex:1;min-width:0;">
+                  <div class="ex-en">${item.ex}</div>
+                  <div class="zh ex-zh">${item.exZh}</div>
+                </div>
+                <button type="button" class="tts-btn" aria-label="Speak example sentence">🔊</button>
+              </div>
+            </div>
+          </div>
+        `;
+
+        const btns = card.querySelectorAll(".tts-btn");
+        btns[0].addEventListener("click", (e) => {
+          e.stopPropagation();
+          speakText(item.word);
+        });
+        btns[1].addEventListener("click", (e) => {
+          e.stopPropagation();
+          speakText(item.ex);
+        });
+
+        grid.appendChild(card);
+      });
+    }
+
+    /* ===== Module 2: Spelling & Handwriting Lab ===== */
+    function renderSpellingChips() {
+      const wrap = document.getElementById("spellingChips");
+      wrap.innerHTML = "";
+      REQUIRED_WORDS.forEach((word, idx) => {
+        const chip = document.createElement("button");
+        chip.type = "button";
+        chip.className = "w-chip" + (idx === currentSpellIdx ? " active" : "") + (state.masteredSpell.includes(word) ? " mastered" : "");
+        chip.textContent = (idx + 1) + ". " + (state.masteredSpell.includes(word) ? "✓" : "");
+        chip.title = "Word #" + (idx + 1);
+        chip.onclick = () => {
+          currentSpellIdx = idx;
+          loadSpellWord();
+        };
+        wrap.appendChild(chip);
+      });
+    }
+
+    function loadSpellWord() {
+      const word = REQUIRED_WORDS[currentSpellIdx];
+      const v = VOCAB_DATA.find(item => item.word === word);
+      document.getElementById("spellCounter").textContent = (currentSpellIdx + 1) + " / " + REQUIRED_WORDS.length;
+      document.getElementById("spellMasteredCount").textContent = "Mastered: " + state.masteredSpell.length + " / " + REQUIRED_WORDS.length;
+      document.getElementById("spellPromptZh").textContent = v ? v.zh : word;
+      document.getElementById("spellInput").value = "";
+      document.getElementById("spellFeedback").className = "feedback-banner";
+      document.getElementById("spellFeedback").textContent = "";
+      const ansEl = document.getElementById("spellAnswerReveal");
+      ansEl.style.display = "none";
+      ansEl.textContent = word;
+      renderSpellingChips();
+    }
+
+    function speakCurrentSpellWord() {
+      speakText(REQUIRED_WORDS[currentSpellIdx]);
+    }
+
+    function checkSpelling() {
+      const target = REQUIRED_WORDS[currentSpellIdx].toLowerCase().trim();
+      const val = document.getElementById("spellInput").value.toLowerCase().trim();
+      const fb = document.getElementById("spellFeedback");
+      if (!val) {
+        fb.className = "feedback-banner err";
+        fb.textContent = "Please type your answer first!";
+        return;
+      }
+      if (val === target) {
+        fb.className = "feedback-banner ok";
+        fb.textContent = "🎉 Great job! Correct spelling: " + REQUIRED_WORDS[currentSpellIdx];
+        if (!state.masteredSpell.includes(REQUIRED_WORDS[currentSpellIdx])) {
+          state.masteredSpell.push(REQUIRED_WORDS[currentSpellIdx]);
+          saveState();
+          document.getElementById("spellMasteredCount").textContent = "Mastered: " + state.masteredSpell.length + " / " + REQUIRED_WORDS.length;
+          renderSpellingChips();
+        }
+        speakText(REQUIRED_WORDS[currentSpellIdx]);
+      } else {
+        fb.className = "feedback-banner err";
+        fb.textContent = "Not quite yet — try again or tap the speaker to listen!";
+      }
+    }
+
+    function toggleSpellAnswer() {
+      const el = document.getElementById("spellAnswerReveal");
+      el.style.display = el.style.display === "block" ? "none" : "block";
+    }
+
+    function nextSpellWord() {
+      currentSpellIdx = (currentSpellIdx + 1) % REQUIRED_WORDS.length;
+      loadSpellWord();
+      clearCanvas();
+    }
+
+    function randomSpellWord() {
+      currentSpellIdx = Math.floor(Math.random() * REQUIRED_WORDS.length);
+      loadSpellWord();
+      clearCanvas();
+    }
+
+    /* Handwriting Canvas */
+    const canvas = document.getElementById("hwCanvas");
+    const ctx = canvas.getContext("2d");
+    let isDrawing = false;
+    let drawMode = "pen";
+    let canvasHistory = [];
+
+    function drawGuidelines() {
+      const w = canvas.width;
+      const h = canvas.height;
+      ctx.save();
+      ctx.strokeStyle = "#cbd5e1";
+      ctx.lineWidth = 1.5;
+      ctx.setLineDash([8, 6]);
+      [h * 0.25, h * 0.5, h * 0.75].forEach(y => {
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(w, y);
+        ctx.stroke();
+      });
+      ctx.restore();
+    }
+
+    function resizeCanvas() {
+      const rect = canvas.parentElement.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      canvas.width = rect.width;
+      canvas.height = rect.height;
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      drawGuidelines();
+      canvasHistory = [canvas.toDataURL()];
+    }
+
+    function getCanvasPoint(e) {
+      const rect = canvas.getBoundingClientRect();
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      return { x: clientX - rect.left, y: clientY - rect.top };
+    }
+
+    function startDraw(e) {
+      isDrawing = true;
+      const p = getCanvasPoint(e);
+      ctx.beginPath();
+      ctx.moveTo(p.x, p.y);
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      ctx.strokeStyle = drawMode === "eraser" ? "#ffffff" : "#4c1d95";
+      ctx.lineWidth = drawMode === "eraser" ? 18 : 4;
+      if (e.cancelable) e.preventDefault();
+    }
+
+    function moveDraw(e) {
+      if (!isDrawing) return;
+      const p = getCanvasPoint(e);
+      ctx.lineTo(p.x, p.y);
+      ctx.stroke();
+      if (e.cancelable) e.preventDefault();
+    }
+
+    function endDraw() {
+      if (!isDrawing) return;
+      isDrawing = false;
+      ctx.closePath();
+      canvasHistory.push(canvas.toDataURL());
+      if (canvasHistory.length > 20) canvasHistory.shift();
+    }
+
+    canvas.addEventListener("mousedown", startDraw);
+    canvas.addEventListener("mousemove", moveDraw);
+    window.addEventListener("mouseup", endDraw);
+    canvas.addEventListener("touchstart", startDraw, { passive: false });
+    canvas.addEventListener("touchmove", moveDraw, { passive: false });
+    window.addEventListener("touchend", endDraw);
+
+    function setDrawMode(mode) {
+      drawMode = mode;
+      document.getElementById("penModeBtn").className = mode === "pen" ? "btn btn-primary" : "btn btn-outline";
+      document.getElementById("eraserModeBtn").className = mode === "eraser" ? "btn btn-primary" : "btn btn-outline";
+    }
+
+    function undoCanvas() {
+      if (canvasHistory.length <= 1) return;
+      canvasHistory.pop();
+      const img = new Image();
+      img.onload = () => {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(img, 0, 0);
+      };
+      img.src = canvasHistory[canvasHistory.length - 1];
+    }
+
+    function clearCanvas() {
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      drawGuidelines();
+      canvasHistory = [canvas.toDataURL()];
+    }
+
+    /* ===== Module 3: Grammar Builder ===== */
+    function renderGrammarBuilder() {
+      const sWrap = document.getElementById("builderSubjects");
+      const aWrap = document.getElementById("builderActions");
+      const tWrap = document.getElementById("builderTimes");
+
+      sWrap.innerHTML = GRAMMAR_SUBJECTS.map((s, i) =>
+        `<button type="button" class="b-opt ${i === selSubj ? 'active' : ''}" onclick="selSubj=${i};renderGrammarBuilder()">${s.label}</button>`
+      ).join("");
+      aWrap.innerHTML = GRAMMAR_ACTIONS.map((a, i) =>
+        `<button type="button" class="b-opt ${i === selAct ? 'active' : ''}" onclick="selAct=${i};renderGrammarBuilder()">${a.label}</button>`
+      ).join("");
+      tWrap.innerHTML = GRAMMAR_TIMES.map((t, i) =>
+        `<button type="button" class="b-opt ${i === selTime ? 'active' : ''}" onclick="selTime=${i};renderGrammarBuilder()">${t.label}</button>`
+      ).join("");
+
+      const s = GRAMMAR_SUBJECTS[selSubj];
+      const a = GRAMMAR_ACTIONS[selAct];
+      const t = GRAMMAR_TIMES[selTime];
+      const ingParts = a.label.split(" ");
+      const ingWord = ingParts[0];
+      const rest = ingParts.slice(1).join(" ");
+
+      document.getElementById("builtSentenceHtml").innerHTML =
+        `${s.label} <span class="hl-be">${s.be}</span> <span class="hl-ing">${ingWord}</span> ${rest} ${t.label}.`;
+      document.getElementById("builtSentenceZh").textContent = `${t.zh}，${s.zh}正在${a.zh}。`;
+    }
+
+    function speakBuiltSentence() {
+      const s = GRAMMAR_SUBJECTS[selSubj];
+      const a = GRAMMAR_ACTIONS[selAct];
+      const t = GRAMMAR_TIMES[selTime];
+      speakText(`${s.label} ${s.be} ${a.label} ${t.label}.`);
+    }
+
+    /* ===== Module 4: Story & Reading ===== */
+    function renderStory() {
+      const tl = document.getElementById("storyTimeline");
+      tl.innerHTML = "";
+      STORY_STEPS.forEach((step, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "tl-card" + (idx === activeStoryIdx ? " active" : "");
+        btn.innerHTML = `<div>${step.name}</div><div class="zh" style="font-size:0.78rem;font-weight:600;">${step.zhName}</div>`;
+        btn.onclick = () => {
+          activeStoryIdx = idx;
+          renderStory();
+        };
+        tl.appendChild(btn);
+        if (idx < STORY_STEPS.length - 1) {
+          const arrow = document.createElement("span");
+          arrow.className = "tl-arrow";
+          arrow.textContent = "➔";
+          tl.appendChild(arrow);
+        }
+      });
+
+      const cur = STORY_STEPS[activeStoryIdx];
+      document.getElementById("storyDetailTitle").textContent = cur.name + " (" + cur.zhName + ")";
+      document.getElementById("storyDetailEn").textContent = cur.en;
+      document.getElementById("storyDetailZh").textContent = cur.zh;
+    }
+
+    function speakStoryStep() {
+      speakText(STORY_STEPS[activeStoryIdx].en);
+    }
+
+    function showKw(word, defZh) {
+      const bar = document.getElementById("kwTooltipBar");
+      bar.style.display = "block";
+      bar.textContent = word + " — " + defZh;
+      speakText(word);
+    }
+
+    function speakPassage() {
+      const text = document.getElementById("readingPassage").innerText;
+      speakText(text);
+    }
+
+    /* ===== Module 5: Quiz ===== */
+    function renderQuiz() {
+      const container = document.getElementById("quizContainer");
+      container.innerHTML = "";
+      QUIZ_SECTIONS.forEach(sec => {
+        const secEl = document.createElement("div");
+        secEl.className = "quiz-section";
+        secEl.innerHTML = `<h3 style="color:var(--purple-700);margin-bottom:10px;font-size:1.02rem;">${sec.title}</h3>`;
+        sec.items.forEach(item => {
+          const itemEl = document.createElement("div");
+          itemEl.className = "quiz-item";
+
+          const qEl = document.createElement("div");
+          qEl.className = "quiz-q";
+          qEl.textContent = item.q;
+          itemEl.appendChild(qEl);
+
+          const optsEl = document.createElement("div");
+          optsEl.className = "quiz-options";
+          item.opts.forEach(opt => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "q-opt-btn";
+            btn.dataset.id = item.id;
+            btn.dataset.val = opt;
+            btn.textContent = opt;
+            btn.addEventListener("click", () => selectQuizOpt(item.id, opt, btn));
+            optsEl.appendChild(btn);
+          });
+          itemEl.appendChild(optsEl);
+
+          const expEl = document.createElement("div");
+          expEl.className = "q-exp";
+          expEl.id = "exp-" + item.id;
+          itemEl.appendChild(expEl);
+
+          secEl.appendChild(itemEl);
+        });
+        container.appendChild(secEl);
+      });
+    }
+
+    function selectQuizOpt(id, val, btn) {
+      userQuizAnswers[id] = val;
+      btn.parentElement.querySelectorAll(".q-opt-btn").forEach(b => b.classList.remove("selected"));
+      btn.classList.add("selected");
+    }
+
+    function gradeQuiz() {
+      let score = 0;
+      let total = 0;
+      QUIZ_SECTIONS.forEach(sec => {
+        sec.items.forEach(item => {
+          total++;
+          const chosen = userQuizAnswers[item.id];
+          const expEl = document.getElementById("exp-" + item.id);
+          const btns = document.querySelectorAll(`.q-opt-btn[data-id="${item.id}"]`);
+          btns.forEach(b => {
+            b.classList.remove("correct", "wrong");
+            if (b.dataset.val === item.ans) b.classList.add("correct");
+            else if (b.dataset.val === chosen && chosen !== item.ans) b.classList.add("wrong");
+          });
+          if (chosen === item.ans) {
+            score++;
+            expEl.style.color = "#065f46";
+            expEl.textContent = "✅ Correct! " + item.exp;
+          } else {
+            expEl.style.color = "#9f1239";
+            expEl.textContent = "❌ Answer: " + item.ans + " — " + item.exp;
+          }
+          expEl.style.display = "block";
+        });
+      });
+      state.quizScore = score;
+      state.quizTotal = total;
+      state.quizDone = true;
+      saveState();
+      const box = document.getElementById("quizScoreBox");
+      box.style.display = "block";
+      box.textContent = `🏆 Score: ${score} / ${total} (${Math.round((score / total) * 100)}%)`;
+    }
+
+    function resetQuiz() {
+      userQuizAnswers = {};
+      document.getElementById("quizScoreBox").style.display = "none";
+      renderQuiz();
+    }
+
+    /* ===== Initialize App ===== */
+    loadState();
+    renderVocab();
+    loadSpellWord();
+    setDrawMode("pen");
+    renderGrammarBuilder();
+    renderStory();
+    renderQuiz();
+    updateProgressBar();
+    window.addEventListener("resize", () => {
+      if (document.getElementById("tab-spelling").classList.contains("active")) {
+        resizeCanvas();
+      }
+    });
+  </script>
+</body>
+</html>
